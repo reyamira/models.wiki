@@ -37,14 +37,14 @@ All scrollable lists and panels share these keybindings:
 
 | Key | Action |
 |-----|--------|
-| `j` / `Down` | Move down |
-| `k` / `Up` | Move up |
+| `Down` / `j` | Move down |
+| `Up` / `k` | Move up |
 | `g` | Jump to first item |
 | `G` | Jump to last item |
 | `Ctrl+d` / `PageDown` | Page down |
 | `Ctrl+u` / `PageUp` | Page up |
 | `Tab` / `Shift+Tab` | Switch panel focus |
-| `h` / `l` or `Left` / `Right` | Switch panels |
+| `Left` / `Right` or `h` / `l` | Switch panels |
 
 ## Search
 
@@ -62,11 +62,11 @@ When searching, the query appears in the panel title as `[/query]`. The Agents t
 
 Each tab has multiple panels (e.g., provider list, model list, detail panel). The focused panel has a cyan border; unfocused panels have a dark gray border. The selected item in the focused panel shows a `>` caret.
 
-Use `Tab`, `h`, or `l` to move focus between panels.
+Use `Tab` or arrow keys to move focus between panels.
 
 ## Help popup
 
-Press `?` in any tab to open a context-aware help popup showing all available keybindings for the current tab. Scroll with `j`/`k` and dismiss with `?` or `Esc`.
+Press `?` in any tab to open a context-aware help popup showing all available keybindings for the current tab. Scroll with arrow keys and dismiss with `?` or `Esc`.
 
 ## CLI quick reference
 
@@ -86,6 +86,11 @@ agents latest                  # Releases from the last 24h
 # Benchmarks
 benchmarks list                # Interactive benchmark picker
 benchmarks show gpt-4o         # Show benchmark details
+
+# Status
+models status list             # Interactive provider health picker
+models status show openai      # Detailed provider status
+models status status           # Quick dashboard table
 ```
 
 All commands support `--json` for scripting. See the individual feature pages for full CLI documentation.

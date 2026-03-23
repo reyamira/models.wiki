@@ -75,8 +75,8 @@ Missing values display as an em-dash.
 
 | Key | Action |
 |-----|--------|
-| `c` | Copy `provider/model-id` to clipboard |
-| `C` | Copy `model-id` only |
+| `c` | Copy `model-id` to clipboard |
+| `C` | Copy `provider/model-id` (full reference) |
 | `o` | Open provider docs in browser |
 | `D` | Copy provider docs URL |
 | `A` | Copy provider API URL |

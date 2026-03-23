@@ -94,15 +94,16 @@ sha256sum -c SHA256SUMS --ignore-missing
 
 ## Setting up command aliases
 
-`models` supports standalone `agents` and `benchmarks` commands via symlinks. This lets you type `agents status` instead of `models agents status`.
+`models` supports standalone `agents`, `benchmarks`, and `mstatus` commands via symlinks. This lets you type `agents status` instead of `models agents status`.
 
 ```bash
 mkdir -p ~/.local/bin
 ln -s $(which models) ~/.local/bin/agents
 ln -s $(which models) ~/.local/bin/benchmarks
+ln -s $(which models) ~/.local/bin/mstatus
 ```
 
-You can also use `models link` to create these symlinks automatically.
+You can also use `models link` to create all three symlinks automatically. Alias names are configurable via the `[aliases]` section in your config file (see [[Configuration]]).
 
 Make sure `~/.local/bin` is in your `PATH`:
 
