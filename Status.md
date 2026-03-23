@@ -44,16 +44,16 @@ Select a provider from the list to see its detail view:
 - **Incidents panel** -- active and recent incidents with timestamps and status updates
 - **Maintenance panel** -- scheduled and in-progress maintenance windows
 
-Use `h`/`l` to cycle focus between the three detail sub-panels (Services, Incidents, Maintenance).
+Use `Left`/`Right` to cycle focus between the three detail sub-panels (Services, Incidents, Maintenance).
 
 ### Navigation
 
 | Key | Action |
 |-----|--------|
-| `Tab` / `h` / `l` | Switch focus (List and Detail) |
-| `h` / `l` | Cycle detail sub-panels (Services / Incidents / Maintenance) |
+| `Tab` / `Left` / `Right` | Switch focus (List and Detail) |
+| `Left` / `Right` | Cycle detail sub-panels (Services / Incidents / Maintenance) |
 | `/` | Search providers |
-| `j` / `k` | Scroll within focused panel |
+| `Down` / `Up` | Scroll within focused panel |
 
 ### Actions
 

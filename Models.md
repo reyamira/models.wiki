@@ -16,7 +16,7 @@ The Models tab uses a three-column percentage layout:
 | Center | 45% | Model list with capability indicators |
 | Right | 35% | Detail panel for the selected model |
 
-Use `Tab`, `h`, or `l` to move focus between columns.
+Use `Tab` or arrow keys to move focus between columns.
 
 ### Capability indicators (RTFO)
 

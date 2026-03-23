@@ -44,7 +44,7 @@ All scrollable lists and panels share these keybindings:
 | `Ctrl+d` / `PageDown` | Page down |
 | `Ctrl+u` / `PageUp` | Page up |
 | `Tab` / `Shift+Tab` | Switch panel focus |
-| `Left` / `Right` or `h` / `l` | Switch panels |
+| `Left` / `Right` | Switch panels |
 
 ## Search
 

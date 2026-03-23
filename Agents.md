@@ -132,7 +132,7 @@ agents claude --version 1.0.170  # Specific version
 agents claude --list       # List all versions
 ```
 
-Opens an inline terminal picker with release list and changelog preview. Navigate with `j`/`k` or arrow keys. Press `Enter` to print the full changelog for the selected release.
+Opens an inline terminal picker with release list and changelog preview. Navigate with arrow keys. Press `Enter` to print the full changelog for the selected release.
 
 ### Other commands
 

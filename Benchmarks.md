@@ -69,11 +69,11 @@ Select up to 8 models for comparison:
 | `Space` | Toggle model selection (max 8) |
 | `v` | Cycle comparison view (H2H table, Scatter plot, Radar chart) |
 | `c` | Clear all selections |
-| `h` / `l` | Switch focus between list and compare panel |
+| `Left` / `Right` | Switch focus between list and compare panel |
 
 #### Head-to-head table
 
-A side-by-side comparison table showing all metrics for selected models. Press `d` to show the detail overlay. Scroll with `j`/`k` when the compare panel is focused.
+A side-by-side comparison table showing all metrics for selected models. Press `d` to show the detail overlay. Scroll with arrow keys when the compare panel is focused.
 
 #### Scatter plot
 
