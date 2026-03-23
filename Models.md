@@ -87,6 +87,8 @@ Press `/` to search across model names, IDs, and providers. The search query app
 
 ## CLI
 
+<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-models-list.mp4" controls width="100%"></video>
+
 ### Interactive model picker
 
 ```bash

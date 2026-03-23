@@ -113,6 +113,8 @@ Status data is fetched from each provider's official status page. If the officia
 
 ## CLI
 
+<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-status-table.mp4" controls width="100%"></video>
+
 The status CLI can be invoked as `models status <command>` or as a standalone `mstatus <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
 
 ### Quick status table

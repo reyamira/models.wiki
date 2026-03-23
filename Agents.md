@@ -122,6 +122,8 @@ Sorted by most recently updated.
 
 ### Release browser
 
+<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-agents-browser.mp4" controls width="100%"></video>
+
 ```bash
 agents claude              # By CLI binary name
 agents claude-code         # By agent ID

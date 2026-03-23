@@ -102,6 +102,8 @@ Press `/` to search benchmark entries by name, slug, or creator.
 
 ## CLI
 
+<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-benchmarks-list.mp4" controls width="100%"></video>
+
 The benchmarks CLI can be invoked as `models benchmarks <command>` or as a standalone `benchmarks <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
 
 ### Interactive benchmark picker
