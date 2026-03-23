@@ -5,7 +5,7 @@ TUI and CLI for browsing AI models, benchmarks, coding agents, and provider stat
 [![Version](https://img.shields.io/crates/v/modelsdev.svg?label=version)](https://crates.io/crates/modelsdev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/tour.mp4" controls width="100%"></video>
+![Tour](https://vhs.charm.sh/vhs-4YBoB181PBjQ9pWcnPfZHU.gif)
 
 ## Features
 

@@ -60,7 +60,7 @@ Values are formatted as `{:.1}` (one decimal place) for scores and indexes. Miss
 
 ### Compare mode
 
-<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/benchmarks-compare.mp4" controls width="100%"></video>
+![Benchmarks compare mode](https://vhs.charm.sh/vhs-223VZWP4xoXCFJaUC83Gem.gif)
 
 Select up to 8 models for comparison:
 
@@ -102,7 +102,7 @@ Press `/` to search benchmark entries by name, slug, or creator.
 
 ## CLI
 
-<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-benchmarks-list.mp4" controls width="100%"></video>
+![CLI benchmarks list](https://vhs.charm.sh/vhs-68wSnbTV3ay3V26c2J4hGC.gif)
 
 The benchmarks CLI can be invoked as `models benchmarks <command>` or as a standalone `benchmarks <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
 

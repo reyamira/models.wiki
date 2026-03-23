@@ -98,7 +98,7 @@ Agents with a known backing provider show live service health in the detail pane
 
 ## CLI
 
-<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-agents.mp4" controls width="100%"></video>
+![CLI agents status](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-agents.gif)
 
 The agents CLI can be invoked as `models agents <command>` or as a standalone `agents <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
 
@@ -122,7 +122,7 @@ Sorted by most recently updated.
 
 ### Release browser
 
-<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-agents-browser.mp4" controls width="100%"></video>
+![CLI agents browser](https://vhs.charm.sh/vhs-3xoeLkI184wswxshMOxMUE.gif)
 
 ```bash
 agents claude              # By CLI binary name
