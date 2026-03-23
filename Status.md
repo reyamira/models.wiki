@@ -2,6 +2,8 @@
 
 Monitor provider health with live incident tracking and scheduled maintenance across 22 AI providers.
 
+![Status tab](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/status-screenshot.png)
+
 ## TUI
 
 ### Layout
@@ -111,4 +113,53 @@ Status data is fetched from each provider's official status page. If the officia
 
 ## CLI
 
-There is no dedicated status CLI command yet. Provider status is shown in the agents CLI via the `agents status` command, which includes a "Status" column with live service health icons for agents with a known backing provider.
+The status CLI can be invoked as `models status <command>` or as a standalone `mstatus <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
+
+### Quick status table
+
+```bash
+models status status
+```
+
+Prints a summary table of all tracked providers with health icons, component counts, and active issue counts. Always outputs a table (no interactive picker).
+
+### Interactive status picker
+
+```bash
+models status list
+models status list --health degraded   # Filter by health state
+models status list --json              # All statuses as JSON
+```
+
+Opens an inline terminal picker with provider list and detail preview. The preview pane prioritizes active incidents over components when issues are present.
+
+Health filter values: `operational`, `degraded`, `outage`, `maintenance`, `unknown`.
+
+### Show provider detail
+
+```bash
+models status show openai
+models status show anthropic --json
+```
+
+Prints a detailed status view for a specific provider, including health assessment, components with individual statuses, active incidents, and scheduled maintenance.
+
+### Manage tracked providers
+
+```bash
+models status sources
+```
+
+Opens an interactive picker to toggle which providers are tracked. Preferences are saved to `~/.config/models/config.toml`.
+
+### JSON output
+
+All status commands support `--json` for scripting:
+
+```bash
+models status list --json
+models status show openai --json
+models status status --json
+```
+
+JSON output includes `*_state` metadata fields (detail availability, provenance, timing) alongside the provider health data.

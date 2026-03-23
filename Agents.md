@@ -2,6 +2,8 @@
 
 Track AI coding assistants with version detection, GitHub integration, styled changelogs, and live service health. The Agents tab shows a curated catalog; the CLI provides status tables, release browsers, and changelog viewers.
 
+![Agents tab](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/agents-screenshot.png)
+
 ## Agent catalog
 
 The built-in catalog tracks 11 AI coding assistants:
@@ -95,6 +97,8 @@ Agents with a known backing provider show live service health in the detail pane
 - `◆` Maintenance (blue)
 
 ## CLI
+
+<video src="https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-agents.mp4" controls width="100%"></video>
 
 The agents CLI can be invoked as `models agents <command>` or as a standalone `agents <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
 
