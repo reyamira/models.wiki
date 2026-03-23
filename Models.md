@@ -1,6 +1,6 @@
 # Models
 
-Browse 3,000+ AI models across 85+ providers. The Models tab provides a three-column layout with providers, model list, and detail panel. The CLI offers interactive pickers and JSON output for scripting.
+Browse 4,000+ AI models across 85+ providers. The Models tab provides a three-column layout with providers, model list, and detail panel. The CLI offers interactive pickers and JSON output for scripting.
 
 ![Models tab](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/models-screenshot.png)
 

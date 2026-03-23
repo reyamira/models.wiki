@@ -6,7 +6,7 @@
 
 - **Source**: [models.dev](https://models.dev), an open-source database of AI models maintained by [SST](https://github.com/sst/models.dev)
 - **Fetch strategy**: Fetched from the models.dev API at TUI startup
-- **Coverage**: 3,000+ models across 85+ providers
+- **Coverage**: 4,000+ models across 85+ providers
 - **Data includes**: model names, IDs, providers, capabilities (reasoning, tools, files), pricing, context windows, modalities, release dates, knowledge cutoffs, open weights status
 
 ## Benchmark data

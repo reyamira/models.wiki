@@ -12,7 +12,7 @@ The TUI opens on the Models tab by default. You can change the default tab in yo
 
 ## Tabs
 
-The TUI has four tabs, switched with `]` (next) and `[` (previous):
+The TUI has four tabs, switched with `[` (previous) and `]` (next):
 
 | Tab | Description |
 |-----|-------------|
@@ -27,7 +27,7 @@ These work in every tab:
 
 | Key | Action |
 |-----|--------|
-| `]` / `[` | Switch tabs |
+| `[` / `]` | Switch tabs |
 | `?` | Show context-aware help popup |
 | `q` | Quit |
 
