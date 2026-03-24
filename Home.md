@@ -9,7 +9,7 @@ TUI and CLI for browsing AI models, benchmarks, coding agents, and provider stat
 
 ## Features
 
-- **[[Models]]** -- Browse 4,000+ models across 85+ providers with capability indicators, filtering, sorting, and a rich detail panel. CLI commands for querying, searching, and JSON output.
+- **[[Models]]** -- Browse ~4,000+ models across 85+ providers with capability indicators, filtering, sorting, and a rich detail panel. CLI commands for querying, searching, and JSON output.
 - **[[Agents]]** -- Track 11+ AI coding assistants with version detection, GitHub integration, changelogs, and live service health. CLI tools for status tables, release browsing, and changelog viewing.
 - **[[Benchmarks]]** -- Compare model performance across 15+ benchmarks with head-to-head tables, scatter plots, and radar charts. CLI commands for querying and filtering benchmark data.
 - **[[Status]]** -- Monitor provider health across 22 AI providers with live incident tracking and scheduled maintenance.
