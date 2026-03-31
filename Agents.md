@@ -98,7 +98,7 @@ Agents with a known backing provider show live service health in the detail pane
 
 ## CLI
 
-![CLI agents status](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/wiki/cli-agents.gif)
+![CLI agents status](https://vhs.charm.sh/vhs-3JwhOVCruq4LEnRSzJbCSY.gif)
 
 The agents CLI can be invoked as `models agents <command>` or as a standalone `agents <command>` via a symlink (see [[Installation#setting-up-command-aliases]]).
 
