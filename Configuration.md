@@ -23,6 +23,14 @@ tracked = ["claude-code", "codex", "gemini-cli", "opencode"]
 # Agents to explicitly exclude
 excluded = []
 
+# Custom agents (add one [[agents.custom]] block per agent)
+# [[agents.custom]]
+# name = "My Agent"
+# repo = "owner/repo"
+# agent_type = "cli"
+# binary = "myagent"
+# version_command = ["myagent", "--version"]
+
 [cache]
 # GitHub API cache TTL in seconds (default: 3600 = 1 hour)
 github_ttl_seconds = 3600
@@ -68,7 +76,9 @@ excluded = ["cline"]
 
 ## Custom agents
 
-You can add agents not in the built-in catalog by adding `[[agents.custom]]` sections:
+You can add agents not in the built-in catalog. Custom agents appear in both the TUI and CLI with full GitHub integration (stars, releases, changelogs).
+
+Add one `[[agents.custom]]` block per agent. To track multiple custom agents, add multiple blocks:
 
 ```toml
 [[agents.custom]]
@@ -84,6 +94,8 @@ repo = "myorg/ide-plugin"
 agent_type = "ide"
 ```
 
+> **Note:** If your config file contains `custom = []` under `[agents]` (auto-generated when no custom agents are configured), delete that line before adding `[[agents.custom]]` blocks. These are two different TOML syntaxes for the same field and cannot coexist in the same file.
+
 ### Custom agent fields
 
 | Field | Required | Description |
@@ -92,12 +104,13 @@ agent_type = "ide"
 | `repo` | Yes | GitHub repo in `owner/repo` format |
 | `agent_type` | No | `"cli"` or `"ide"` |
 | `binary` | No | CLI binary name for version detection |
-| `version_command` | No | Command arguments to get the installed version (e.g., `["--version"]`) |
+| `version_command` | No | Command arguments to get the installed version (e.g., `["myagent", "--version"]`) |
 
 Notes:
-- Custom agents are tracked by default
+- Custom agents are tracked by default — no need to add them to `agents.tracked`
 - If a custom agent has the same name as a built-in agent, the built-in is used
-- GitHub data (stars, releases, changelogs) is fetched automatically for custom agents
+- GitHub data (stars, releases, changelogs) is fetched automatically
+- Version detection uses `binary` + `version_command` to find the installed version
 
 ## Tracked status providers
 
