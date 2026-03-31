@@ -94,8 +94,6 @@ repo = "myorg/ide-plugin"
 agent_type = "ide"
 ```
 
-> **Note:** If your config file contains `custom = []` under `[agents]` (auto-generated when no custom agents are configured), delete that line before adding `[[agents.custom]]` blocks. These are two different TOML syntaxes for the same field and cannot coexist in the same file.
-
 ### Custom agent fields
 
 | Field | Required | Description |
