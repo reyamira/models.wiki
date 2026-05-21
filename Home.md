@@ -20,6 +20,7 @@ TUI and CLI for browsing AI models, benchmarks, coding agents, and provider stat
 # Install
 brew install models        # macOS/Linux
 cargo install modelsdev    # Any platform
+nix run github:reyamira/models  # Nix flake
 
 # Launch the TUI
 models
@@ -37,7 +38,7 @@ See [[Installation]] for all installation methods and [[Getting Started]] for a 
 
 | Page | Description |
 |------|-------------|
-| [[Installation]] | All installation methods (Cargo, Homebrew, Scoop, AUR, .deb, .rpm, source) |
+| [[Installation]] | All installation methods (Cargo, Nix, Homebrew, Scoop, AUR, .deb, .rpm, source) |
 | [[Getting Started]] | First launch, navigation, and basic usage |
 | [[Models]] | Models tab (TUI) and models CLI commands |
 | [[Agents]] | Agents tab (TUI) and agents CLI commands |

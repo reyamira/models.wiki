@@ -2,7 +2,7 @@
 
 Monitor provider health with live incident tracking and scheduled maintenance across 22 AI providers.
 
-![Status tab](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/status-screenshot.png)
+![Status tab](https://raw.githubusercontent.com/reyamira/models/main/public/assets/status-screenshot.png)
 
 ## TUI
 

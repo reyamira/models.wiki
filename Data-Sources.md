@@ -19,7 +19,7 @@
 
 ## Agent data
 
-- **Source**: Curated catalog in [`data/agents.json`](https://github.com/arimxyer/models/blob/main/data/agents.json)
+- **Source**: Curated catalog in [`data/agents.json`](https://github.com/reyamira/models/blob/main/data/agents.json)
 - **Coverage**: 11 AI coding assistants
 - **Data includes**: name, GitHub repo, categories (CLI/IDE), installation method, pricing model, supported providers, platform support, open source status, binary name, version detection commands, homepage and docs URLs
 - **Contributing**: Adding a new agent to `data/agents.json` requires no Rust knowledge. See [[Contributing]] for details.

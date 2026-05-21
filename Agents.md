@@ -2,7 +2,7 @@
 
 Track AI coding assistants with version detection, GitHub integration, styled changelogs, and live service health. The Agents tab shows a curated catalog; the CLI provides status tables, release browsers, and changelog viewers.
 
-![Agents tab](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/agents-screenshot.png)
+![Agents tab](https://raw.githubusercontent.com/reyamira/models/main/public/assets/agents-screenshot.png)
 
 ## Agent catalog
 

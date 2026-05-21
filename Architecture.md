@@ -181,10 +181,14 @@ NavAction: Down | Up | First | Last | PageDown | PageUp | FocusLeft | FocusRight
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `ci.yml` | PR/push | Format check, clippy, tests |
+| `build-with-nix.yml` | PR/push/manual | Nix build and flake check across Linux, Linux ARM, and macOS |
 | `release.yml` | `v*` tags | Build 5 targets, package .deb/.rpm, publish to crates.io, update AUR |
+| `flakehub-publish-tagged.yml` | Manual | Publish an existing tag to FlakeHub if FlakeHub publishing is intentionally enabled |
 | `update-benchmarks.yml` | Every 30 min | Fetch AA API, commit if data changed |
 
 Pre-release tags (containing `-`) skip crates.io publish and AUR update, and mark the GitHub release as prerelease.
+
+The GitHub flake is available from tags without FlakeHub, for example `nix run github:reyamira/models/v0.11.52`. FlakeHub publishing is manual-only.
 
 ## Adding a new tab
 

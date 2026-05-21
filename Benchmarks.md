@@ -2,7 +2,7 @@
 
 Compare model performance across 15+ benchmarks with ~400 entries from [Artificial Analysis](https://artificialanalysis.ai). The Benchmarks tab offers browse and compare modes with head-to-head tables, scatter plots, and radar charts. The CLI provides filtering, sorting, and JSON output.
 
-![Benchmarks tab](https://raw.githubusercontent.com/arimxyer/models/main/public/assets/benchmark-screenshot.png)
+![Benchmarks tab](https://raw.githubusercontent.com/reyamira/models/main/public/assets/benchmark-screenshot.png)
 
 ## TUI
 

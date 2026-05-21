@@ -6,12 +6,13 @@ Contributions are welcome! This page covers everything you need to get started.
 
 - [Rust](https://www.rust-lang.org/tools/install) (stable) -- install via [rustup](https://rustup.rs/)
 - [mise](https://mise.jdx.dev/) (optional, recommended) -- task runner that wraps cargo commands
+- [Nix](https://nixos.org/download/) (optional) -- for validating the flake build locally
 - Git
 
 ## Getting started
 
 ```bash
-git clone https://github.com/arimxyer/models
+git clone https://github.com/reyamira/models
 cd models
 cargo build
 cargo run
@@ -38,6 +39,13 @@ cargo fmt && cargo clippy -- -D warnings && cargo test
 
 All three must pass. CI enforces the same checks on pull requests.
 
+If your change touches `flake.nix`, `flake.lock`, packaging, or release/install behavior, also run:
+
+```bash
+nix build .
+nix flake check
+```
+
 ## Code conventions
 
 - **Clippy** runs with `-D warnings` -- all warnings are errors
@@ -50,7 +58,7 @@ All three must pass. CI enforces the same checks on pull requests.
 
 The easiest way to contribute is by adding a new AI coding agent to the catalog. This requires no Rust knowledge or build tools.
 
-Edit [`data/agents.json`](https://github.com/arimxyer/models/blob/main/data/agents.json) and add an entry following this format:
+Edit [`data/agents.json`](https://github.com/reyamira/models/blob/main/data/agents.json) and add an entry following this format:
 
 ```json
 {
@@ -98,7 +106,7 @@ Key fields:
 
 - Branch from `main` and keep changes focused
 - Reference related issues in your PR description
-- CI runs format checking, clippy, and tests on every PR (doc-only changes are skipped)
+- CI runs format checking, clippy, tests, and Nix build/flake checks on every PR. Rust CI skips doc-only changes; the Nix workflow still validates pushes and pull requests.
 
 ## Reporting issues
 
@@ -114,4 +122,4 @@ For detailed architecture documentation, key file locations, async patterns, and
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant Code of Conduct](https://github.com/arimxyer/models/blob/main/CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
+This project follows the [Contributor Covenant Code of Conduct](https://github.com/reyamira/models/blob/main/CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.

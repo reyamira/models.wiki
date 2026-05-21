@@ -10,6 +10,29 @@ cargo install modelsdev
 
 Requires [Rust](https://www.rust-lang.org/tools/install) (stable). Install via [rustup](https://rustup.rs/) if you don't have it.
 
+## Nix (flake)
+
+Run the latest `main` flake directly from GitHub:
+
+```bash
+nix run github:reyamira/models
+```
+
+Install it into your profile:
+
+```bash
+nix profile install github:reyamira/models
+```
+
+To pin a release, include the tag:
+
+```bash
+nix run github:reyamira/models/v0.11.52
+nix profile install github:reyamira/models/v0.11.52
+```
+
+The flake is available from GitHub tags. It is not currently published to FlakeHub or nixpkgs.
+
 ## Homebrew (macOS/Linux)
 
 ```bash
@@ -40,7 +63,7 @@ Maintained by [@Dominiquini](https://aur.archlinux.org/packages/models-bin). Upd
 
 ## Debian / Ubuntu
 
-Download the `.deb` from [GitHub Releases](https://github.com/arimxyer/models/releases) and install:
+Download the `.deb` from [GitHub Releases](https://github.com/reyamira/models/releases) and install:
 
 ```bash
 # amd64
@@ -52,7 +75,7 @@ sudo dpkg -i modelsdev_*_arm64.deb
 
 ## Fedora / RHEL
 
-Download the `.rpm` from [GitHub Releases](https://github.com/arimxyer/models/releases) and install:
+Download the `.rpm` from [GitHub Releases](https://github.com/reyamira/models/releases) and install:
 
 ```bash
 # x86_64
@@ -64,7 +87,7 @@ sudo rpm -i modelsdev-*.aarch64.rpm
 
 ## Pre-built binaries
 
-Download the latest release for your platform from [GitHub Releases](https://github.com/arimxyer/models/releases). Available targets:
+Download the latest release for your platform from [GitHub Releases](https://github.com/reyamira/models/releases). Available targets:
 
 | Platform | Target |
 |----------|--------|
@@ -77,7 +100,7 @@ Download the latest release for your platform from [GitHub Releases](https://git
 ## Build from source
 
 ```bash
-git clone https://github.com/arimxyer/models
+git clone https://github.com/reyamira/models
 cd models
 cargo build --release
 ./target/release/models
