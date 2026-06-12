@@ -1,6 +1,6 @@
 # Configuration
 
-Settings are stored in a TOML config file at `~/.config/models/config.toml`. The file is created automatically when you customize tracked agents or providers through the TUI pickers.
+Settings are stored in a TOML config file at `~/.config/models/config.toml`. The file is created automatically when you customize tracked agents, tracked providers, or benchmark columns through the TUI pickers.
 
 ## Config file location
 
@@ -42,6 +42,18 @@ default_tab = "models"
 [status]
 # Which status providers to track (all tracked by default)
 tracked = ["openai", "anthropic", "google", "openrouter", "github", "cursor", "..."]
+
+[aliases]
+# Binary names recognized as symlink aliases (see Installation)
+agents = "agents"
+benchmarks = "benchmarks"
+status = "mstatus"
+
+[benchmarks.columns]
+# Visible metric columns in the Benchmarks tab, per data source
+# (managed by the column picker -- press C in the Benchmarks tab)
+aa = ["intelligence_index", "coding_index"]
+arena = ["elo_text", "elo_code"]
 ```
 
 ## Tracked agents
@@ -144,3 +156,37 @@ Cache location:
 | Setting | Default | Options |
 |---------|---------|---------|
 | `default_tab` | (none -- starts on Models) | `"models"`, `"agents"`, `"benchmarks"`, `"status"` |
+
+## Command aliases
+
+The `[aliases]` section sets the binary names recognized as standalone-command symlinks (created with `models link` -- see [[Installation]]):
+
+| Setting | Default | Launches |
+|---------|---------|----------|
+| `agents` | `"agents"` | The agents command suite |
+| `benchmarks` | `"benchmarks"` | The benchmarks picker |
+| `status` | `"mstatus"` | The status command suite |
+
+Change a value if a default name collides with another tool on your system, then re-run `models link`:
+
+```toml
+[aliases]
+benchmarks = "bench"
+```
+
+## Benchmark columns
+
+The `[benchmarks.columns]` section persists which metric columns are visible in the [[Benchmarks]] tab list, per data source. Keys are data-source IDs (`aa`, `epoch`, `arena`, `llmstats`); values are arrays of metric IDs:
+
+```toml
+[benchmarks.columns]
+aa = ["intelligence_index", "coding_index"]
+arena = ["elo_text", "elo_code"]
+```
+
+You normally never edit this by hand -- press `C` in the Benchmarks tab to open the column picker, toggle columns with `Space`, and save with `Enter`. Saving writes the selection here; clearing a source's selection removes its entry.
+
+Notes:
+- Selections are stored as metric IDs (not positions), so they survive upstream changes to a source's metric order
+- Saved IDs are restored on launch, source switch, and refresh; IDs for metrics that no longer exist in the data are silently dropped
+- A source with no entry shows only the model name plus the active sort column

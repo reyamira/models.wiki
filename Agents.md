@@ -81,7 +81,10 @@ Search matches are highlighted in the changelog with yellow background. Use `n`/
 | `a` | Open tracked agents picker |
 | `o` | Open agent docs in browser |
 | `r` | Open GitHub repo in browser |
+| `R` | Refresh GitHub data for all tracked agents |
 | `c` | Copy agent name to clipboard |
+
+Press `R` (capital -- lowercase `r` opens the repo) to re-fetch GitHub release data for all tracked agents. Requests are conditional (ETag-based), so unchanged repos are answered cheaply from the disk cache. Agents show the loading indicator while refreshing, and the status bar reports "Refreshing agents…".
 
 ### Tracked agents picker
 

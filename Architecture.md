@@ -21,9 +21,9 @@ This page describes the internal architecture of `models` for contributors and d
                     └──────┬───────┘
                            │
     ┌──────────────┐       │       ┌──────────────┐
-    │  Artificial  │       │       │   GitHub      │
-    │  Analysis    │       │       │   REST API    │
-    │  (CDN)       │       │       │               │
+    │  Benchmark   │       │       │   GitHub      │
+    │  sources ×4  │       │       │   REST API    │
+    │  (jsDelivr)  │       │       │               │
     └──────┬───────┘       │       └──────┬────────┘
            │               │              │
            ▼               ▼              ▼
@@ -35,8 +35,8 @@ This page describes the internal architecture of `models` for contributors and d
                        ▼
     ┌─────────────────────────────────────────────┐
     │              Message enum                    │
-    │         (ModelsLoaded, BenchmarksLoaded,     │
-    │          AgentsLoaded, StatusLoaded, ...)    │
+    │       (DataSourceLoaded, GitHubDataReceived, │
+    │        StatusDataReceived, ...)              │
     └──────────────────┬──────────────────────────┘
                        │
                        ▼
@@ -117,9 +117,14 @@ src/
 │   ├── changelog_parser.rs # Comrak AST -> normalized IR (ChangelogBlock)
 │   └── health.rs          # Agent-to-status-provider mapping
 ├── benchmarks/
-│   ├── store.rs           # BenchmarkStore/BenchmarkEntry types
-│   ├── fetch.rs           # CDN fetcher
-│   └── traits.rs          # AA <-> models.dev matching
+│   ├── schema.rs          # v2 wire format (SourceFile, MetricDef, ModelRow, ScoreCell) -- shared with the transform bin
+│   ├── sources.rs         # Compile-time SourceDescriptor registry (aa, epoch, arena, llmstats)
+│   ├── multi.rs           # MultiStore, SortKey, registry-driven view helpers
+│   ├── fetch.rs           # Per-source CDN fetcher (with MODELS_DATA_BASE_URL dev override)
+│   └── traits.rs          # models.dev matching/enrichment (AA fuzzy match + generic exact/normalized match)
+├── bin/transform/         # Offline data-pipeline bin (Cargo feature `pipeline`, not in the shipped binary)
+│   ├── main.rs            # Clap subcommands: aa / arena / epoch / llmstats
+│   └── ...                # Per-source transforms (aa.rs, arena.rs, epoch.rs, llmstats.rs)
 └── status/
     ├── types.rs           # Status IR types (ProviderStatus, Incident, etc.)
     ├── registry.rs        # Provider registry and strategy mapping
@@ -141,6 +146,8 @@ src/cli/
 ├── list.rs          # `models list` subcommand
 ├── search.rs        # `models search` subcommand
 ├── show.rs          # `models show` subcommand
+├── link.rs          # `models link` symlink alias management
+├── status.rs        # Status command suite + picker
 └── styles.rs        # Shared CLI colors
 ```
 
@@ -150,12 +157,12 @@ All three inline pickers (models, benchmarks, agents) use ratatui `Viewport::Inl
 
 Background fetches use `tokio::spawn` + mpsc channels:
 
-1. At startup, background tasks are spawned for model, benchmark, agent, and status data fetching
+1. At startup, background tasks are spawned for benchmark (one task per data source), agent, and status data fetching. The initial models.dev fetch is the one exception: it runs synchronously before the TUI starts (in-app refresh via `r` is async)
 2. Each task sends results through an mpsc channel as `Message` variants
 3. The main event loop polls both the terminal (key events) and the mpsc receiver
 4. When a message arrives, `App::update()` processes it and the next `draw()` call reflects the new state
 
-The app never blocks on network calls. Loading states are shown until data arrives.
+The app never blocks on network calls. Loading states are shown until data arrives — benchmark sources load progressively, so the Benchmarks tab is usable as soon as the first source lands.
 
 ## NavAction dedup
 
@@ -169,12 +176,41 @@ NavAction: Down | Up | First | Last | PageDown | PageUp | FocusLeft | FocusRight
 
 ## Key design decisions
 
-- **No disk cache for benchmarks** -- data is fetched fresh from CDN on every launch. The store is empty until the CDN responds.
+- **No disk cache for benchmarks** -- each of the four source files is fetched fresh and in parallel from the CDN on every launch. A source is empty until its CDN response lands.
+- **Registry-driven benchmark views** -- every Benchmarks view renders from the per-source metric definitions shipped in the data files (`MetricDef`: label, group, kind, direction, description). There are no hardcoded benchmark field names, so upstream metric changes need no app release.
+- **Shared v2 schema** -- `src/benchmarks/schema.rs` is compiled both into the app and (via a `#[path]` include) into the `transform` bin, guaranteeing the pipeline's output never drifts from what the app deserializes.
 - **Embedded agent catalog** -- `data/agents.json` is compiled into the binary via `include_str!`. No runtime file dependency.
 - **ETag conditional fetching for GitHub** -- minimizes API calls. Cache stores ETags alongside data; 304 responses reuse cached data.
 - **`ScrollOffset(Cell<u16>)`** -- interior mutability enables render-time scroll clamping and writeback without requiring `&mut self` in render functions.
 - **`rustls-tls-native-roots`** -- uses OS certificate store instead of bundled certs, supporting corporate TLS-inspecting proxies.
 - **Separate markdown renderers** -- CLI uses comrak (CommonMark AST) for plain-text changelog output; TUI uses a custom regex-based converter that preserves inline formatting for styled ratatui rendering.
+
+## Benchmark data pipeline
+
+Benchmark data is produced by an offline build-time pipeline, separate from the app:
+
+```
+upstream APIs / CSV dumps
+        │
+        ▼
+transform bin (src/bin/transform/, Cargo feature `pipeline`)
+        │
+        ▼
+data/v2/{aa,epoch,arena,llmstats}.json  (committed to the repo)
+        │
+        ▼
+jsDelivr CDN  ──fetched fresh at every launch──▶  app
+```
+
+1. The `update-benchmarks.yml` workflow fetches raw dumps from the four upstream sources (Artificial Analysis API, Epoch AI data ZIP, Arena board JSONs, LLM Stats API).
+2. The `transform` bin -- gated behind the Cargo feature `pipeline`, so it is never compiled into the shipped binary -- converts each dump into a v2 `SourceFile` JSON: source metadata, a metric registry, and model rows with scores.
+3. Changed files are committed to `data/v2/` and served via jsDelivr.
+4. At launch the app fetches all four files fresh and in parallel (no disk cache); sources load progressively.
+5. As each source loads, its model rows are matched against models.dev to backfill missing metadata: open weights, reasoning status, tool support, output limits, context window, and release dates.
+
+The legacy `data/benchmarks.json` file (the pre-multi-source format) still updates on the same schedule for already-released binaries that fetch it; its shape is frozen.
+
+For development, set the `MODELS_DATA_BASE_URL` environment variable to fetch `{base}/{id}.json` from a local directory or staging host instead of the CDN.
 
 ## GitHub Actions
 
@@ -184,7 +220,9 @@ NavAction: Down | Up | First | Last | PageDown | PageUp | FocusLeft | FocusRight
 | `build-with-nix.yml` | PR/push/manual | Nix build and flake check across Linux, Linux ARM, and macOS |
 | `release.yml` | `v*` tags | Build 5 targets, package .deb/.rpm, publish to crates.io, update AUR |
 | `flakehub-publish-tagged.yml` | Manual | Publish an existing tag to FlakeHub if FlakeHub publishing is intentionally enabled |
-| `update-benchmarks.yml` | Every 30 min | Fetch AA API, commit if data changed |
+| `update-benchmarks.yml` | Manual dispatch, triggered every 30 min by a Cloudflare Worker | Fetch upstream benchmark data, run the `transform` bin, commit changed `data/v2/*.json` (and the legacy `data/benchmarks.json`) |
+
+`update-benchmarks.yml` refreshes Artificial Analysis and LLM Stats on every trigger; Arena and Epoch are gated to twice daily, with a `refresh_all` dispatch input to bypass the gate. Each source step is `continue-on-error`, so one transform failure leaves that source's previous file in place. The external trigger exists because GitHub's native `schedule:` cron proved unreliable under throttling.
 
 Pre-release tags (containing `-`) skip crates.io publish and AUR update, and mark the GitHub release as prerelease.
 

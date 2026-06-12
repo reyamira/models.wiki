@@ -11,11 +11,20 @@
 
 ## Benchmark data
 
-- **Source**: [Artificial Analysis](https://artificialanalysis.ai)
-- **Fetch strategy**: Fetched fresh from a jsDelivr CDN endpoint on every launch (no local cache)
-- **Auto-updating**: A GitHub Actions workflow fetches the latest data from the Artificial Analysis API every 30 minutes and commits changes to the repository. The CDN serves this data to all users.
-- **Coverage**: ~400 model entries with quality indexes, individual benchmark scores, speed measurements, and pricing
-- **Data includes**: Intelligence/Coding/Math/GPQA indexes, individual benchmark scores, tokens per second, latency, time to first token, input/output pricing, creator, region, reasoning capability, open/closed source
+Benchmark data comes from four independent sources, each served as its own data file:
+
+| Source | Coverage | Data includes |
+|--------|----------|---------------|
+| [Artificial Analysis](https://artificialanalysis.ai) | ~540 models | Intelligence/Coding/Math indexes, academic and agentic benchmark scores, tokens per second, latency, input/output/blended pricing |
+| [Epoch AI](https://epoch.ai) | ~310 models | Frontier benchmarks (ARC-AGI, FrontierMath, Epoch Capabilities Index), agentic and academic evals |
+| [Arena](https://arena.ai) | ~95 models | Crowdsourced Elo ratings with confidence intervals and vote counts across six leaderboards (Text, Vision, Code, Agent, Search, Document) |
+| [LLM Stats](https://llm-stats.com) | ~120 models | Per-category TrueSkill ratings across 11 categories (Agents, Code, Math, Reasoning, Finance, Legal, and more) |
+
+- **Fetch strategy**: All four files are fetched fresh from a jsDelivr CDN endpoint on every launch, in parallel (no local cache). Sources load progressively -- the Benchmarks tab is usable as soon as the first source lands.
+- **Auto-updating**: A GitHub Actions workflow fetches the latest upstream data and runs an offline `transform` pipeline that converts each source's raw API/CSV dump into a shared schema, committing changes to the repository. Artificial Analysis and LLM Stats refresh roughly every 30 minutes; Arena and Epoch AI refresh twice daily. The CDN serves the resulting files to all users.
+- **Schema**: Each file ships its own metric definitions (labels, groups, scales, directions, descriptions), so the app renders every source's columns, detail sections, sort options, and radar presets without hardcoding any benchmark names.
+- **Enrichment**: At launch, benchmark entries are matched against models.dev data to fill in missing release dates, open-weights status, context windows, tool support, and reasoning capability.
+- A legacy single-source `data/benchmarks.json` file is still published for previously released binaries that fetch the old format.
 
 ## Agent data
 
@@ -53,7 +62,7 @@
 | Data type | Fetched when | Cached | Update frequency |
 |-----------|-------------|--------|------------------|
 | Models | TUI startup | No | Real-time from API |
-| Benchmarks | Every launch | No | CDN updated every 30 min |
+| Benchmarks (4 sources) | Every launch | No | CDN updated every 30 min (AA, LLM Stats) / twice daily (Arena, Epoch) |
 | Agents (catalog) | Embedded | N/A | Updated with releases |
 | GitHub (releases, stars) | TUI startup / CLI command | Yes (ETag, 1h TTL) | On demand |
 | Status | Tab active / CLI status | No | On demand |

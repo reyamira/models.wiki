@@ -81,6 +81,10 @@ Missing values display as an em-dash.
 | `D` | Copy provider docs URL |
 | `A` | Copy provider API URL |
 
+### Refresh
+
+Press `r` to refresh the models.dev data in place. The refetch runs asynchronously and is state-preserving -- your search query, filters, and sort are kept, and the selected provider and model stay selected where possible. If the refresh fails, the current data is kept unchanged.
+
 ### Search
 
 Press `/` to search across model names, IDs, and providers. The search query appears in the panel title as `[/query]`.
