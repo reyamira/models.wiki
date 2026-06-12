@@ -64,6 +64,19 @@ Each tab has multiple panels (e.g., provider list, model list, detail panel). Th
 
 Use `Tab` or arrow keys to move focus between panels.
 
+## Mouse
+
+The TUI is fully keyboard-driven, but the mouse works too:
+
+| Action | Effect |
+|--------|--------|
+| Click a list row | Selects that row and focuses its panel |
+| Click a panel | Focuses that panel (no selection change) |
+| Click a tab in the header | Switches to that tab |
+| Scroll wheel | Focuses the panel under the cursor, then scrolls or moves through it |
+
+Inside a popup (sort picker, column picker, glossary, tracker, or help), the scroll wheel scrolls the popup, and clicking a row selects, applies, or toggles it -- the same as pressing `Enter` or `Space` on that row. Clicking outside the popup rows is ignored, so nothing leaks to the panel behind it. Single-click only -- activation (opening docs, toggling compare) stays on the keyboard.
+
 ## Help popup
 
 Press `?` in any tab to open a context-aware help popup showing all available keybindings for the current tab. Scroll with arrow keys and dismiss with `?` or `Esc`.
