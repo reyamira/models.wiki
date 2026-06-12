@@ -86,7 +86,7 @@ Press `i` to open a glossary popup describing every benchmark in the active sour
 
 ### Compare mode
 
-![Benchmarks compare mode](https://vhs.charm.sh/vhs-223VZWP4xoXCFJaUC83Gem.gif)
+![Benchmarks compare mode](https://vhs.charm.sh/vhs-6UcSPwr8RJAoRdzIuukH4t.gif)
 
 Select up to 8 models for comparison:
 
@@ -132,7 +132,7 @@ Artificial Analysis and LLM Stats have per-model pages; Epoch AI opens the model
 
 ## CLI
 
-![CLI benchmarks list](https://vhs.charm.sh/vhs-68wSnbTV3ay3V26c2J4hGC.gif)
+![CLI benchmarks list](https://vhs.charm.sh/vhs-4vfM9TXoUsJtZsWk9pF2t0.gif)
 
 The benchmarks CLI can be invoked as `models benchmarks <command>` or as a standalone `benchmarks <command>` via a symlink (see [[Installation#setting-up-command-aliases]]). It queries the Artificial Analysis source.
 
