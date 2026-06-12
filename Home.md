@@ -1,4 +1,6 @@
-# models
+<p align="center">
+  <img src="https://raw.githubusercontent.com/reyamira/models/main/public/assets/logo.png" alt="models" width="420">
+</p>
 
 TUI and CLI for browsing AI models, benchmarks, coding agents, and provider statuses.
 
