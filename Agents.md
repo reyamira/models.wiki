@@ -79,12 +79,49 @@ Search matches are highlighted in the changelog with yellow background. Use `n`/
 | Key | Action |
 |-----|--------|
 | `a` | Open tracked agents picker |
+| `A` | Add a custom agent (name + `owner/repo`) |
+| `u` | Update the selected agent |
+| `U` | Update all agents with an available update |
+| `x` | Cancel a running update (or dismiss a finished one) |
 | `o` | Open agent docs in browser |
 | `r` | Open GitHub repo in browser |
 | `R` | Refresh GitHub data for all tracked agents |
 | `c` | Copy agent name to clipboard |
 
 Press `R` (capital -- lowercase `r` opens the repo) to re-fetch GitHub release data for all tracked agents. Requests are conditional (ETag-based), so unchanged repos are answered cheaply from the disk cache. Agents show the loading indicator while refreshing, and the status bar reports "Refreshing agents…".
+
+### Add a custom agent
+
+Press `A` to add an agent that isn't in the built-in catalog, without hand-editing your config file. A small form asks for two things:
+
+- **Name** -- the display name.
+- **Repo** -- the GitHub repository as `owner/name` (e.g. `vercel/eve`).
+
+Press `Enter` to save (`Tab` switches fields, `Esc` cancels). The agent is added to your tracked list, its GitHub data is fetched, and it's written to `config.agents.custom` in `~/.config/models/config.toml` so it persists across launches. If the tool is installed and on your `PATH`, its version is detected automatically -- including on a later launch, so an agent installed *after* you add it still shows up as installed.
+
+### Update agents
+
+The Agents tab can run a tool's update for you, in the background, without leaving the TUI.
+
+| Key | Action |
+|-----|--------|
+| `u` | Update the selected agent |
+| `U` | Update every agent with an available update |
+| `x` | Cancel a running update, or dismiss a finished one |
+
+Both `u` and `U` open a **confirm modal** first (updates change your system; refresh only reads) that shows the exact command per agent and how the tool was detected -- e.g. `$ brew upgrade gemini-cli  (via Homebrew)`.
+
+**The command is derived from how each tool was actually installed**, so it updates the copy you're running rather than guessing:
+
+- **Package managers** -- npm, bun, pnpm, yarn, Homebrew, uv, pipx, cargo (e.g. a bun-installed tool updates with `bun add -g <pkg>@latest`).
+- **System package managers** -- a tool installed via pacman/AUR, apt, or dnf is updated through that manager (e.g. `paru -S <pkg>` for an AUR package) rather than a self-updater that would fight your package database.
+- **Custom agents** you added with `A` are updatable too, with no extra configuration -- the command is inferred from where the binary lives.
+
+**Interactive updates.** Updaters that need a prompt or `sudo` (for example system-package updates) can't run headless. On the single-agent confirm modal, press `i` to run interactively: the TUI hands over the terminal, runs the updater with full input, then returns and re-detects the version. If a background update turns out to need input, press `x` to cancel it, then re-run with `u` -> `i`.
+
+**Update all (`U`)** runs different package managers in parallel but serializes updates that share one (so two npm or two Homebrew updates don't collide). System-package/`sudo` updates are skipped by `U` -- run those individually with `u` -> `i`.
+
+Output streams into the detail panel while an update runs, the status dot turns magenta, and the version re-detects on success (finished results clear on their own after a few seconds).
 
 ### Tracked agents picker
 

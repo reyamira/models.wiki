@@ -90,6 +90,8 @@ excluded = ["cline"]
 
 You can add agents not in the built-in catalog. Custom agents appear in both the TUI and CLI with full GitHub integration (stars, releases, changelogs).
 
+> **Tip:** you don't have to edit this file by hand -- press `A` in the Agents tab to add a custom agent from a form (name + `owner/repo`). It writes the `[[agents.custom]]` block for you and starts tracking it. See [[Agents]] for details. The manual format below is documented for reference and bulk edits.
+
 Add one `[[agents.custom]]` block per agent. To track multiple custom agents, add multiple blocks:
 
 ```toml

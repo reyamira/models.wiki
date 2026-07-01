@@ -17,7 +17,7 @@ The TUI has four tabs, switched with `[` (previous) and `]` (next):
 | Tab | Description |
 |-----|-------------|
 | **[[Models]]** | Browse AI models by provider, filter by capabilities, view pricing and metadata |
-| **[[Agents]]** | Track AI coding assistants, view changelogs, check for updates |
+| **[[Agents]]** | Track AI coding assistants, view changelogs, add your own (`A`), and update them in-app (`u`/`U`) |
 | **[[Benchmarks]]** | Compare model performance with charts and head-to-head tables |
 | **[[Status]]** | Monitor provider health with live incident and maintenance tracking |
 
