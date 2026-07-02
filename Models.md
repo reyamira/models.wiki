@@ -62,14 +62,18 @@ Active filters are shown in the panel title. Sort direction is indicated by `↓
 
 The detail panel shows full information for the selected model:
 
-- **Header** -- model name and provider
-- **Capabilities** -- reasoning, tool use, attachments, open weights
+- **Header** -- model name and ID, followed by a description line
+- **Capabilities** -- reasoning, tool use, attachments, open weights, structured output (Yes/No/—), and reasoning controls (budget range, effort levels, toggle) when the model exposes them
 - **Modalities** -- input and output modality support (text, image, audio, video, pdf)
-- **Pricing** -- input, output, cache read, and cache write costs per million tokens. Free models show "Free" in green
+- **Pricing** -- input, output, cache read, and cache write costs per million tokens. Thinking-token, audio in/out, and tiered ("over N tokens") prices appear as extra rows when present. Free models show "Free" in green
 - **Limits** -- context window size and maximum output tokens
 - **Metadata** -- release date, last updated, knowledge cutoff, provider documentation URL
 
 Missing values display as an em-dash.
+
+### Field glossary
+
+Press `i` to open a scrollable glossary explaining each detail field -- the capability indicators, reasoning controls, pricing rows, and limits. Press `i` or `Esc` to close.
 
 ### Copy and open
 
@@ -115,7 +119,7 @@ models show claude-opus-4-5-20251101
 models show gpt-4o
 ```
 
-Prints a formatted detail view with ID, provider, family, limits, pricing, capabilities, and metadata.
+Prints a formatted detail view with ID, provider, family, description, limits, pricing (including thinking/audio/tiered costs), capabilities (including structured output and reasoning controls), and metadata. `--json` emits all of these fields.
 
 If the query matches multiple providers or variants in an interactive terminal, the CLI reopens the picker with the matching candidates so you can choose the exact model.
 
